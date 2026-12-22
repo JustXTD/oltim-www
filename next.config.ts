@@ -7,6 +7,7 @@ const isStatic = process.env.STATIC_EXPORT === "1";
 const basePath = process.env.NEXT_BASE_PATH || "";
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   ...(isStatic
     ? { output: "export", images: { unoptimized: true }, basePath, trailingSlash: true }
     : { cacheComponents: true, partialPrefetching: true }),

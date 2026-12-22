@@ -2,6 +2,8 @@ import Image from "next/image";
 import { gallery } from "@/content/site";
 import { Facade } from "./Facade";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function Gallery() {
   return (
     <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
@@ -11,7 +13,7 @@ export function Gallery() {
           <li key={g.caption} className={`group relative overflow-hidden rounded-sm border border-line bg-ink ${span} ${g.wide ? "aspect-[4/3]" : "aspect-square"}`}>
             {g.src ? (
               <Image
-                src={g.src}
+                src={g.src.startsWith("/") ? `${BASE}${g.src}` : g.src}
                 alt={g.alt}
                 fill
                 sizes={g.wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}

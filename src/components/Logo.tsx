@@ -3,6 +3,7 @@ import { company } from "@/content/site";
 
 // Rozmiar przyciętej wersji logo (public/logo-tight.webp)
 const RATIO = 1200 / 888;
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /**
  * Logo ma czarne tło, więc na ciemnych sekcjach używamy mix-blend-screen,
@@ -20,7 +21,7 @@ export function Logo({
   const width = Math.round(height * RATIO);
   return (
     <Image
-      src="/logo-tight.webp"
+      src={`${BASE}/logo-tight.webp`}
       alt={`${company.shortName} – Inwestycje, Hotele, Finanse`}
       width={width}
       height={height}
