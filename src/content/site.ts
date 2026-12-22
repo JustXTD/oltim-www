@@ -30,6 +30,10 @@ export const company = {
   email: "biuro@oltim.pl",
   phone: "+48 000 000 000",
   copyrightYear: 2026,
+  /** Adres serwisu (bez końcowego ukośnika). Zmień po podpięciu własnej domeny. */
+  siteUrl: "https://xtdhost.github.io/oltim-www",
+  /** Data obowiązywania dokumentów prawnych (regulamin, polityka prywatności). */
+  legalEffectiveDate: "22 grudnia 2026",
 };
 
 export const building = {

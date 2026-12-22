@@ -1,9 +1,9 @@
 import { building, location } from "@/content/site";
 import { Section } from "./Section";
 import { MapSketch } from "./MapSketch";
+import { MapEmbed } from "./MapEmbed";
 
 export function Location() {
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(building.mapsQuery)}&z=17&output=embed`;
   return (
     <Section id="lokalizacja" no="04" eyebrow="Gdańsk · Główne Miasto" title={location.title} lead={location.lead} tone="paper">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
@@ -35,16 +35,8 @@ export function Location() {
         </div>
 
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-sm border border-line bg-white">
-            <iframe
-              data-map-embed
-              title={`Mapa – ${building.addressLine}`}
-              src={mapSrc}
-              className="h-[420px] w-full"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div data-map-container className="overflow-hidden rounded-sm border border-line bg-white">
+            <MapEmbed />
           </div>
           {/* Schemat poglądowy; w podglądach bez Google Maps pokazywany zamiast mapy */}
           <div data-map-sketch className="overflow-hidden rounded-sm border border-line bg-white">

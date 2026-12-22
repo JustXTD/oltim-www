@@ -34,6 +34,9 @@ export function Footer() {
               </li>
             ))}
             <li className="pt-2">
+              <Link href="/regulamin" className="text-silver/70 transition hover:text-white">Regulamin</Link>
+            </li>
+            <li>
               <Link href="/polityka-prywatnosci" className="text-silver/70 transition hover:text-white">Polityka prywatności</Link>
             </li>
           </ul>

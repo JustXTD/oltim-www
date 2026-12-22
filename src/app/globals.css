@@ -125,3 +125,9 @@ body {
 
 /* Płynne, "ciężkie" cienie kart */
 .card-shadow { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.18); }
+
+/* Podstrony prawne */
+.legal ol { list-style: decimal; padding-left: 1.5rem; }
+.legal ul { list-style: disc; padding-left: 1.5rem; }
+.legal li { margin: 0.25rem 0; }
+.legal a { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 3px; }
