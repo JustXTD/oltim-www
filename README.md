@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OLTIM – strona spółki
 
-## Getting Started
+Strona wizytówka spółki „OLTIM” sp. z o.o. sp. k. (Gdańsk): kamienica w centrum Gdańska, obecnie wynajmowana pod hostel, z planem rozbudowy o hotel 4–5★.
 
-First, run the development server:
+Stack: **Next.js 16 (App Router) + Tailwind CSS 4 + TypeScript**. Strona jest w pełni statyczna.
+
+## Uruchomienie
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # build produkcyjny
+npm start          # serwer produkcyjny
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Gdzie co zmienić
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Co | Plik |
+|---|---|
+| Wszystkie teksty, dane KRS, kontakt, nawigacja | `src/content/site.ts` |
+| Kolory marki, fonty | `src/app/globals.css` (sekcja `:root`) |
+| Logo | `public/logo.webp` (oryginał), `public/logo-tight.webp` (przycięte, używane na stronie) |
+| Sekcje strony | `src/components/*.tsx`, kolejność w `src/app/page.tsx` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Do uzupełnienia przed publikacją
 
-## Learn More
+- [ ] Adres kamienicy (`building.addressLine` i `location.mapEmbedQuery` w `site.ts`)
+- [ ] E-mail i telefon kontaktowy (`company.email`, `company.phone`)
+- [ ] Zdjęcia kamienicy – placeholdery w `src/components/Kamienica.tsx`
+- [ ] Weryfikacja danych rejestrowych z odpisem KRS (dane wzięte z serwisów agregujących)
+- [ ] Favicon (`src/app/favicon.ico`) – podmienić na wersję z logo
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projekt jest gotowy pod Vercel (zero konfiguracji) lub dowolny hosting Node. Dla hostingu statycznego dodaj `output: "export"` w `next.config.ts`; wtedy komponent `Image` wymaga `images.unoptimized: true`.
