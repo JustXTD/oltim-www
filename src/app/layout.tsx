@@ -17,6 +17,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://oltim.pl"),
   title: `${company.shortName} | ${hero.title}`,
   description: hero.lead,
   openGraph: {
@@ -33,7 +34,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="pl"
       className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+        >
+          Przejdź do treści
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

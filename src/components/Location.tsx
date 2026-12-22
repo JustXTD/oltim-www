@@ -5,10 +5,10 @@ import { MapSketch } from "./MapSketch";
 export function Location() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(building.mapsQuery)}&z=17&output=embed`;
   return (
-    <Section id="lokalizacja" eyebrow="Gdańsk · Główne Miasto" title={location.title} lead={location.lead} tone="paper">
+    <Section id="lokalizacja" no="04" eyebrow="Gdańsk · Główne Miasto" title={location.title} lead={location.lead} tone="paper">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
         <div className="space-y-6">
-          <div className="rounded-sm border-l-4 border-accent bg-white p-6 shadow-sm">
+          <div className="card-shadow rounded-sm border-l-4 border-accent bg-white p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Adres kamienicy</p>
             <p className="mt-2 font-serif text-3xl font-semibold leading-tight">{building.street}</p>
             <p className="text-lg text-foreground/85">

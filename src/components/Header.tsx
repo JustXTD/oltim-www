@@ -6,7 +6,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-ink">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-        <Link href="#top" aria-label="OLTIM – strona główna" className="flex items-center">
+        <Link href="/" aria-label="OLTIM – strona główna" className="flex items-center">
           <Logo height={66} priority />
         </Link>
 
@@ -22,7 +22,7 @@ export function Header() {
             </Link>
           ))}
           <Link
-            href="#kontakt"
+            href="/#kontakt"
             className="rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent-deep"
           >
             Kontakt

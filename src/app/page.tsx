@@ -4,6 +4,7 @@ import { About } from "@/components/About";
 import { Kamienica } from "@/components/Kamienica";
 import { Vision } from "@/components/Vision";
 import { Location } from "@/components/Location";
+import { Partners } from "@/components/Partners";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
@@ -11,12 +12,13 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Hero />
         <About />
         <Kamienica />
         <Vision />
         <Location />
+        <Partners />
         <Contact />
       </main>
       <Footer />

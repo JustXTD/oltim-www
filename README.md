@@ -26,9 +26,11 @@ npm start          # serwer produkcyjny
 
 - [x] Adres kamienicy: Targ Drzewny 12/14, 80-886 Gdańsk (mapa Google z pinezką + schemat w `MapSketch.tsx`)
 - [ ] E-mail i telefon kontaktowy (`company.email`, `company.phone`)
-- [ ] Zdjęcia kamienicy – placeholdery w `src/components/Kamienica.tsx`
+- [ ] Zdjęcia kamienicy: wrzuć pliki do `public/photos/` i wpisz ścieżki w `gallery` w `site.ts`
+- [ ] Polityka prywatności (`src/app/polityka-prywatnosci/page.tsx`) do weryfikacji przez prawnika
+- [ ] Docelowa domena w `metadataBase` (`src/app/layout.tsx`), teraz oltim.pl
 - [ ] Weryfikacja danych rejestrowych z odpisem KRS (dane wzięte z serwisów agregujących)
-- [ ] Favicon (`src/app/favicon.ico`) – podmienić na wersję z logo
+- [x] Favicon, ikona Apple i grafika Open Graph generowane z logo (`src/app/icon.png`, `apple-icon.png`, `opengraph-image.png`)
 
 ## Deploy
 

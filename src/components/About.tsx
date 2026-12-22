@@ -14,7 +14,7 @@ export function About() {
   ];
 
   return (
-    <Section id="o-spolce" eyebrow="Kim jesteśmy" title={about.title} lead={about.lead} tone="paper">
+    <Section id="o-spolce" no="01" eyebrow="Kim jesteśmy" title={about.title} lead={about.lead} tone="paper">
       <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr]">
         <div className="space-y-6 text-base leading-relaxed text-foreground/85 md:text-lg">
           {about.paragraphs.map((p) => (
@@ -29,7 +29,7 @@ export function About() {
             ))}
           </ul>
         </div>
-        <aside className="self-start rounded-sm border border-line bg-white p-8 shadow-sm">
+        <aside className="card-shadow self-start rounded-sm border border-line bg-white p-8">
           <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
             Dane rejestrowe
           </h3>

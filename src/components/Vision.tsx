@@ -3,7 +3,7 @@ import { Section } from "./Section";
 
 export function Vision() {
   return (
-    <Section id="wizja" eyebrow="Plany rozwoju" title={vision.title} lead={vision.lead} dark>
+    <Section id="wizja" no="03" eyebrow="Plany rozwoju" title={vision.title} lead={vision.lead} dark>
       <ol className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-4">
         {vision.steps.map((s, i) => (
           <li key={s.title} className="bg-ink/80 p-8">

@@ -75,3 +75,53 @@ body {
 .text-balance {
   text-wrap: balance;
 }
+
+/* ── Animacje ──────────────────────────────────────────────── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.hero-rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-fade { animation: fade-in 1.4s ease both; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-fade, .reveal { animation: none; }
+}
+
+/* Numeracja sekcji */
+.section-no {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+}
+
+/* Linia akcentu pod nagłówkiem */
+.rule-accent {
+  width: 56px; height: 2px;
+  background: linear-gradient(90deg, var(--brand-accent), transparent);
+}
+
+/* Chrom na jasnym tle: delikatny gradient grafitu */
+.text-graphite {
+  background: linear-gradient(180deg, #2a2b31 0%, #0a0a0c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Fokus dla klawiatury */
+:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+
+/* Płynne, "ciężkie" cienie kart */
+.card-shadow { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.18); }

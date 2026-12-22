@@ -44,12 +44,46 @@ export const building = {
 };
 
 export const nav = [
-  { href: "#o-spolce", label: "O spółce" },
-  { href: "#kamienica", label: "Kamienica" },
-  { href: "#wizja", label: "Wizja" },
-  { href: "#lokalizacja", label: "Lokalizacja" },
-  { href: "#kontakt", label: "Kontakt" },
+  { href: "/#o-spolce", label: "O spółce" },
+  { href: "/#kamienica", label: "Kamienica" },
+  { href: "/#wizja", label: "Wizja" },
+  { href: "/#lokalizacja", label: "Lokalizacja" },
+  { href: "/#wspolpraca", label: "Współpraca" },
+  { href: "/#kontakt", label: "Kontakt" },
 ];
+
+/**
+ * Galeria zdjęć kamienicy. Wrzuć pliki do public/photos/ i wpisz ścieżkę w `src`.
+ * Puste `src` = elegancki placeholder z podpisem.
+ */
+export const gallery: { src: string; alt: string; caption: string; wide?: boolean }[] = [
+  { src: "", alt: "Elewacja kamienicy od strony Targu Drzewnego", caption: "Elewacja od Targu Drzewnego", wide: true },
+  { src: "", alt: "Detal architektoniczny fasady", caption: "Detal fasady" },
+  { src: "", alt: "Widok z okna na Główne Miasto", caption: "Widok na Główne Miasto" },
+  { src: "", alt: "Wnętrze – klatka schodowa", caption: "Klatka schodowa" },
+  { src: "", alt: "Złota Brama i ulica Długa w sąsiedztwie", caption: "Sąsiedztwo: Złota Brama" },
+];
+
+export const partners = {
+  title: "Współpraca",
+  lead:
+    "Rozbudowa kamienicy do standardu hotelu 4–5★ to przedsięwzięcie wieloletnie. Otwarcie rozmawiamy z partnerami, którzy chcą w nim uczestniczyć.",
+  audiences: [
+    {
+      title: "Operatorzy hotelowi",
+      text: "Sieci i marki butikowe zainteresowane prowadzeniem obiektu premium w najlepszej lokalizacji Gdańska. Zapraszamy do rozmów o modelu współpracy na wczesnym etapie projektu.",
+    },
+    {
+      title: "Partnerzy kapitałowi",
+      text: "Inwestorzy poszukujący długoterminowej ekspozycji na rynek hotelowy Trójmiasta, w oparciu o aktywo z udokumentowaną historią najmu.",
+    },
+    {
+      title: "Architekci i wykonawcy",
+      text: "Pracownie z doświadczeniem w pracy z obiektami zabytkowymi w ścisłych centrach miast oraz wykonawcy specjalizujący się w konserwacji.",
+    },
+  ],
+  cta: { label: "Porozmawiajmy", href: "/#kontakt" },
+};
 
 export const hero = {
   eyebrow: "Gdańsk · Targ Drzewny 12/14",
