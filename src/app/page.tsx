@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Statement } from "@/components/Statement";
 import { About } from "@/components/About";
 import { Kamienica } from "@/components/Kamienica";
 import { Vision } from "@/components/Vision";
@@ -14,6 +15,7 @@ export default function Home() {
       <Header />
       <main id="main" className="flex-1">
         <Hero />
+        <Statement />
         <About />
         <Kamienica />
         <Vision />

@@ -5,42 +5,35 @@ import { MapEmbed } from "./MapEmbed";
 
 export function Location() {
   return (
-    <Section id="lokalizacja" no="04" eyebrow="Gdańsk · Główne Miasto" title={location.title} lead={location.lead} tone="paper">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
-        <div className="space-y-6">
-          <div className="card-shadow rounded-sm border-l-4 border-accent bg-white p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Adres kamienicy</p>
-            <p className="mt-2 font-serif text-3xl font-semibold leading-tight">{building.street}</p>
-            <p className="text-lg text-foreground/85">
-              {building.postalCode} {building.city}
-            </p>
-            <a
-              href={building.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent"
-            >
-              Otwórz w Google Maps
-              <span aria-hidden>↗</span>
-            </a>
-          </div>
-          <ul className="divide-y divide-line rounded-sm border border-line bg-white">
+    <Section id="lokalizacja" no="04" eyebrow="Gdańsk · Główne Miasto" title={location.title} lead={location.lead}>
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="label text-muted">Adres kamienicy</p>
+          <p className="mt-4 font-serif text-4xl font-light leading-tight">{building.street}</p>
+          <p className="mt-1 text-lg text-muted">
+            {building.postalCode} {building.city}
+          </p>
+          <a href={building.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-line label mt-8 text-foreground">
+            Otwórz w Google Maps <span className="arrow" aria-hidden>↗</span>
+          </a>
+
+          <ul className="mt-14">
             {location.distances.map((d) => (
-              <li key={d.place} className="flex items-baseline justify-between gap-6 px-6 py-4">
-                <span className="font-medium">{d.place}</span>
-                <span className="shrink-0 text-sm text-muted">{d.time}</span>
+              <li key={d.place} className="hair-t-light flex items-baseline justify-between gap-6 py-4 text-[0.9375rem]">
+                <span>{d.place}</span>
+                <span className="tabular shrink-0 text-muted">{d.time}</span>
               </li>
             ))}
+            <li className="hair-t-light" />
           </ul>
         </div>
 
-        <div className="space-y-4">
-          <div data-map-container className="overflow-hidden rounded-sm border border-line bg-white">
-            <MapEmbed />
-          </div>
-          {/* Schemat poglądowy; w podglądach bez Google Maps pokazywany zamiast mapy */}
-          <div data-map-sketch className="overflow-hidden rounded-sm border border-line bg-white">
+        <div className="space-y-4 lg:col-span-7 lg:col-start-6">
+          <div data-map-sketch className="overflow-hidden" style={{ border: "1px solid var(--hair-light)" }}>
             <MapSketch className="block h-auto w-full" />
+          </div>
+          <div data-map-container className="overflow-hidden" style={{ border: "1px solid var(--hair-light)" }}>
+            <MapEmbed />
           </div>
         </div>
       </div>

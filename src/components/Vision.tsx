@@ -3,36 +3,38 @@ import { Section } from "./Section";
 
 export function Vision() {
   return (
-    <Section id="wizja" no="03" eyebrow="Plany rozwoju" title={vision.title} lead={vision.lead} dark>
-      <ol className="grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 md:grid-cols-4">
+    <Section id="wizja" no="03" eyebrow="Plany rozwoju" title={vision.title} lead={vision.lead}>
+      <ol className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
         {vision.steps.map((s, i) => (
-          <li key={s.title} className="bg-ink/80 p-8">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-accent text-[11px] text-white">
-                {i + 1}
-              </span>
-              {s.phase}
-            </p>
-            <h3 className="mt-5 font-serif text-2xl font-semibold">{s.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-silver-soft/75">{s.text}</p>
+          <li key={s.title} className="hair-t-light pt-6">
+            <div className="flex items-baseline justify-between">
+              <span className="font-serif text-5xl font-light tabular text-foreground">0{i + 1}</span>
+              <span className="label text-muted">{s.phase}</span>
+            </div>
+            <h3 className="mt-8 font-serif text-2xl font-normal leading-tight">{s.title}</h3>
+            <p className="mt-3 text-sm leading-[1.7] text-muted">{s.text}</p>
           </li>
         ))}
       </ol>
 
-      <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-        <div>
-          <p className="font-serif text-6xl font-semibold text-chrome md:text-7xl">4–5★</p>
-          <p className="mt-3 max-w-sm text-silver-soft/80">
-            Standard, do którego dążymy: butikowy hotel klasy premium w najlepszym punkcie Gdańska.
+      <div className="mt-28 grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="label text-muted">Docelowy standard</p>
+          <p className="display mt-4 text-[clamp(3rem,6vw,5.5rem)]">
+            Hotel <em>4–5</em> gwiazdek
+          </p>
+          <p className="mt-6 max-w-sm text-base leading-[1.8] text-muted">
+            Butikowy obiekt klasy premium: kameralna skala, dopracowany detal i najlepszy adres w Gdańsku.
           </p>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {vision.pillars.map((p) => (
-            <li key={p} className="flex gap-3 rounded-sm border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed">
-              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />
-              {p}
+        <ul className="lg:col-span-6 lg:col-start-7">
+          {vision.pillars.map((p, i) => (
+            <li key={p} className="hair-t-light flex items-baseline gap-6 py-5 text-[1.0625rem]">
+              <span className="label tabular text-muted">0{i + 1}</span>
+              <span>{p}</span>
             </li>
           ))}
+          <li className="hair-t-light" />
         </ul>
       </div>
     </Section>

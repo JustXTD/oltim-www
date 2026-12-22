@@ -31,7 +31,7 @@ export const company = {
   phone: "+48 000 000 000",
   copyrightYear: 2026,
   /** Adres serwisu (bez końcowego ukośnika). Zmień po podpięciu własnej domeny. */
-  siteUrl: "https://xtdhost.github.io/oltim-www",
+  siteUrl: "https://justxtd.github.io/oltim-www",
   /** Data obowiązywania dokumentów prawnych (regulamin, polityka prywatności). */
   legalEffectiveDate: "22 grudnia 2026",
 };
@@ -61,11 +61,7 @@ export const nav = [
  * Puste `src` = elegancki placeholder z podpisem.
  */
 export const gallery: { src: string; alt: string; caption: string; wide?: boolean }[] = [
-  { src: "", alt: "Elewacja kamienicy od strony Targu Drzewnego", caption: "Elewacja od Targu Drzewnego", wide: true },
-  { src: "", alt: "Detal architektoniczny fasady", caption: "Detal fasady" },
-  { src: "", alt: "Widok z okna na Główne Miasto", caption: "Widok na Główne Miasto" },
-  { src: "", alt: "Wnętrze – klatka schodowa", caption: "Klatka schodowa" },
-  { src: "", alt: "Złota Brama i ulica Długa w sąsiedztwie", caption: "Sąsiedztwo: Złota Brama" },
+  // Przykład: { src: "/photos/elewacja.jpg", alt: "Elewacja kamienicy od strony Targu Drzewnego", caption: "Elewacja od Targu Drzewnego", wide: true },
 ];
 
 export const partners = {
@@ -90,17 +86,26 @@ export const partners = {
 };
 
 export const hero = {
-  eyebrow: "Gdańsk · Targ Drzewny 12/14",
-  title: "Kamienica u wrót gdańskiej Starówki",
+  eyebrow: "Gdańsk · Targ Drzewny 12/14 · 54°21′N 18°39′E",
+  title: "Kamienica u\u00a0wrót gdańskiej Starówki",
+  /** Słowo z tytułu wyróżnione kursywą */
+  titleEmphasis: "Starówki",
   lead:
     "OLTIM jest właścicielem zabytkowej kamienicy przy Targu Drzewnym 12/14, w ścisłym centrum Gdańska, na skrzyżowaniu prowadzącym wprost na Główne Miasto. Dziś budynek tętni życiem jako hostel. Jutro stanie się hotelem klasy premium.",
   primaryCta: { href: "#wizja", label: "Poznaj naszą wizję" },
   secondaryCta: { href: "#kamienica", label: "O kamienicy" },
   facts: [
-    { value: "1", label: "kamienica w centrum Gdańska" },
-    { value: "4–5★", label: "planowany standard hotelu" },
-    { value: String(company.foundedYear), label: "rok założenia spółki" },
+    { label: "Adres", value: "Targ Drzewny 12/14" },
+    { label: "Stan obecny", value: "Najem pod hostel" },
+    { label: "Cel", value: "Hotel 4–5 gwiazdek" },
+    { label: "Spółka od", value: String(company.foundedYear) },
   ],
+};
+
+export const statement = {
+  text: "Jedna kamienica. Jedno z najlepszych miejsc w Gdańsku. Długofalowy plan, by stała się hotelem, na jaki zasługuje to miasto.",
+  aside:
+    "OLTIM to spółka celowa. Nie budujemy portfela setek nieruchomości. Skupiamy się na jednym adresie i prowadzimy go od stabilnego najmu do obiektu klasy premium.",
 };
 
 export const about = {

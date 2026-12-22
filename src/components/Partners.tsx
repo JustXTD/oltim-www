@@ -1,32 +1,29 @@
 import Link from "next/link";
 import { partners } from "@/content/site";
 import { Section } from "./Section";
-import { Reveal } from "./Reveal";
 
 export function Partners() {
   return (
-    <Section id="wspolpraca" no="05" eyebrow="Zapraszamy do rozmów" title={partners.title} lead={partners.lead}>
-      <div className="grid gap-6 md:grid-cols-3">
+    <Section id="wspolpraca" no="05" eyebrow="Zapraszamy do rozmów" title={partners.title} lead={partners.lead} tone="dark">
+      <div className="grid gap-x-10 gap-y-14 md:grid-cols-3">
         {partners.audiences.map((a, i) => (
-          <Reveal key={a.title} delay={i * 100}>
-            <article className="card-shadow flex h-full flex-col rounded-sm border border-line bg-white p-8">
-              <span className="font-serif text-5xl font-semibold text-graphite">0{i + 1}</span>
-              <h3 className="mt-6 font-serif text-2xl font-semibold">{a.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{a.text}</p>
-            </article>
-          </Reveal>
+          <article key={a.title} className="hair-t-dark pt-6">
+            <span className="font-serif text-5xl font-light tabular text-porcelain/60">0{i + 1}</span>
+            <h3 className="mt-8 font-serif text-2xl font-normal leading-tight text-porcelain">{a.title}</h3>
+            <p className="mt-4 text-sm leading-[1.75] text-porcelain/60">{a.text}</p>
+          </article>
         ))}
       </div>
-      <Reveal className="mt-12">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-sm bg-ink p-8 text-white md:flex-row md:items-center md:p-10">
-          <p className="max-w-xl font-serif text-2xl font-semibold leading-snug md:text-3xl">
-            Zainteresowany udziałem w projekcie hotelu przy Targu Drzewnym?
-          </p>
-          <Link href={partners.cta.href} className="rounded-sm bg-accent px-7 py-3.5 text-sm font-semibold uppercase tracking-wider transition hover:bg-accent-deep">
-            {partners.cta.label}
+      <div className="hair-t-dark mt-24 grid gap-8 pt-10 lg:grid-cols-12 lg:items-end">
+        <p className="display text-[clamp(2rem,4vw,3.5rem)] text-porcelain lg:col-span-8">
+          Zainteresowany udziałem w projekcie hotelu przy Targu Drzewnym?
+        </p>
+        <div className="lg:col-span-3 lg:col-start-10 lg:justify-self-end">
+          <Link href={partners.cta.href} className="link-line label text-porcelain">
+            {partners.cta.label} <span className="arrow" aria-hidden>→</span>
           </Link>
         </div>
-      </Reveal>
+      </div>
     </Section>
   );
 }

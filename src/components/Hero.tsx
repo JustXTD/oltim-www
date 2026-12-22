@@ -1,65 +1,68 @@
 import Link from "next/link";
-import { hero, building } from "@/content/site";
-import { Facade } from "./Facade";
+import { hero } from "@/content/site";
+import { Elevation } from "./Elevation";
+
+function TitleWithEmphasis({ title, emphasis }: { title: string; emphasis: string }) {
+  const i = title.indexOf(emphasis);
+  if (i < 0) return <>{title}</>;
+  return (
+    <>
+      {title.slice(0, i)}
+      <em>{emphasis}</em>
+      {title.slice(i + emphasis.length)}
+    </>
+  );
+}
 
 export function Hero() {
   return (
-    <section id="top" className="bg-steel relative overflow-hidden text-white">
-      {/* Ilustracja kamienic w tle (desktop) */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[50%] items-end lg:flex" aria-hidden>
-        <Facade className="hero-fade h-auto w-full opacity-90" />
-      </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-transparent lg:via-ink/60" aria-hidden />
-
-      <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-24 lg:pb-36 lg:pt-36">
-        <div className="max-w-2xl">
-          <p className="hero-rise mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-            <span className="h-px w-10 bg-accent" aria-hidden />
-            {hero.eyebrow}
-          </p>
-          <h1 className="hero-rise font-serif text-5xl font-semibold leading-[1.02] text-balance md:text-6xl lg:text-7xl xl:text-[5.25rem]" style={{ animationDelay: "120ms" }}>
-            <span className="text-chrome">{hero.title}</span>
+    <section id="top" className="grain relative overflow-hidden bg-ink text-porcelain">
+      <div className="mx-auto grid max-w-[90rem] gap-12 px-6 pb-16 pt-20 md:px-10 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-28">
+        <div className="lg:col-span-7">
+          <p className="hero-in label text-porcelain/55">{hero.eyebrow}</p>
+          <h1 className="hero-in hero-in-2 display mt-8 text-[clamp(3rem,8.5vw,7.5rem)]">
+            <TitleWithEmphasis title={hero.title} emphasis={hero.titleEmphasis} />
           </h1>
-          <p className="hero-rise mt-8 max-w-xl text-lg leading-relaxed text-silver-soft/85 md:text-xl" style={{ animationDelay: "240ms" }}>
+          <p className="hero-in hero-in-3 mt-10 max-w-[34rem] text-lg leading-[1.7] text-porcelain/70 md:text-xl">
             {hero.lead}
           </p>
-          <div className="hero-rise mt-10 flex flex-wrap gap-4" style={{ animationDelay: "360ms" }}>
-            <Link
-              href={hero.primaryCta.href}
-              className="rounded-sm bg-accent px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-accent/30 transition hover:bg-accent-deep"
-            >
+          <div className="hero-in hero-in-4 mt-12 flex flex-wrap gap-x-12 gap-y-5">
+            <Link href={hero.primaryCta.href} className="link-line label text-porcelain">
               {hero.primaryCta.label}
+              <span className="arrow" aria-hidden>→</span>
             </Link>
-            <Link
-              href={hero.secondaryCta.href}
-              className="rounded-sm border border-silver/40 px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-silver-soft transition hover:border-white hover:text-white"
-            >
+            <Link href={hero.secondaryCta.href} className="link-line label text-porcelain/60 hover:text-porcelain">
               {hero.secondaryCta.label}
+              <span className="arrow" aria-hidden>→</span>
             </Link>
           </div>
         </div>
 
-        <dl className="hero-rise mt-20 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-10 sm:grid-cols-4" style={{ animationDelay: "480ms" }}>
-          {hero.facts.map((f) => (
-            <div key={f.label}>
-              <dt className="sr-only">{f.label}</dt>
-              <dd className="font-serif text-4xl font-semibold text-chrome">{f.value}</dd>
-              <dd className="mt-2 text-[11px] uppercase tracking-[0.18em] text-silver/80">{f.label}</dd>
+        <div className="hero-in hero-in-3 lg:col-span-5 lg:col-start-8">
+          <figure className="relative mx-auto max-w-[26rem] lg:mx-0 lg:ml-auto">
+            <div className="hair-t-dark hair-b-dark px-6 py-6" style={{ borderLeft: "1px solid var(--hair-dark)", borderRight: "1px solid var(--hair-dark)" }}>
+              <Elevation className="h-auto w-full" />
             </div>
-          ))}
-          <div>
-            <dt className="sr-only">Adres</dt>
-            <dd className="font-serif text-xl font-semibold leading-tight text-chrome">{building.street}</dd>
-            <dd className="mt-2 text-[11px] uppercase tracking-[0.18em] text-silver/80">{building.postalCode} {building.city}</dd>
-          </div>
-        </dl>
+            <figcaption className="label mt-4 flex justify-between text-porcelain/45">
+              <span>Rys. 01</span>
+              <span>Elewacja frontowa · poglądowo</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
-      {/* Ilustracja na mobile – pod treścią */}
-      <div className="relative -mt-6 px-6 pb-10 lg:hidden" aria-hidden>
-        <Facade className="h-auto w-full opacity-80" />
-      </div>
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-accent to-transparent" aria-hidden />
+      <dl className="hair-t-dark mx-auto grid max-w-[90rem] grid-cols-2 px-6 md:px-10 lg:grid-cols-4">
+        {hero.facts.map((f, i) => (
+          <div
+            key={f.label}
+            className={`py-7 pr-6 ${i % 2 === 1 ? "pl-6" : ""} ${i > 0 ? "lg:pl-8" : ""}`}
+            style={{ borderLeft: i > 0 ? "1px solid var(--hair-dark)" : undefined }}
+          >
+            <dt className="label text-porcelain/45">{f.label}</dt>
+            <dd className="mt-3 font-serif text-2xl font-light leading-tight text-porcelain md:text-[1.75rem]">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
