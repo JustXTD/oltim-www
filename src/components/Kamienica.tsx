@@ -1,12 +1,23 @@
-import { kamienica, building } from "@/content/site";
+import Image from "next/image";
+import { kamienica, building, visuals } from "@/content/site";
+import { asset } from "@/lib/asset";
 import { Section } from "./Section";
 import { Gallery } from "./Gallery";
-import { Elevation } from "./Elevation";
 
 export function Kamienica() {
   return (
     <Section id="kamienica" no="02" eyebrow={building.addressLine} title={kamienica.title} lead={kamienica.lead} tone="dark">
-      <div className="grid gap-16 lg:grid-cols-12">
+      <figure>
+        <div className="relative aspect-[16/9] overflow-hidden bg-graphite md:aspect-[21/9]">
+          <Image src={asset(visuals.feature.src)} alt={visuals.feature.alt} fill sizes="100vw" className="object-cover" />
+        </div>
+        <figcaption className="label mt-4 flex justify-between text-porcelain/45">
+          <span>Il. 02</span>
+          <span>{visuals.caption}</span>
+        </figcaption>
+      </figure>
+
+      <div className="mt-24 grid gap-16 lg:grid-cols-12">
         <div className="space-y-6 text-[1.0625rem] leading-[1.8] text-porcelain/75 lg:col-span-5 lg:col-start-4">
           {kamienica.paragraphs.map((p) => (
             <p key={p}>{p}</p>
@@ -23,22 +34,7 @@ export function Kamienica() {
         </dl>
       </div>
 
-      <div className="mt-24 grid items-end gap-12 lg:grid-cols-12">
-        <p className="display text-[clamp(6rem,16vw,15rem)] leading-none text-porcelain/[0.08] lg:col-span-7 lg:col-start-1" aria-hidden>
-          12/14
-        </p>
-        <figure className="lg:col-span-4 lg:col-start-9">
-          <div className="hair-t-dark hair-b-dark px-5 py-5" style={{ borderLeft: "1px solid var(--hair-dark)", borderRight: "1px solid var(--hair-dark)" }}>
-            <Elevation className="h-auto w-full" />
-          </div>
-          <figcaption className="label mt-4 flex justify-between text-porcelain/45">
-            <span>Rys. 02</span>
-            <span>Szczyt i podziały elewacji</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div className="mt-20">
+      <div className="mt-24">
         <Gallery />
       </div>
     </Section>

@@ -1,4 +1,6 @@
-import { vision } from "@/content/site";
+import Image from "next/image";
+import { vision, visuals } from "@/content/site";
+import { asset } from "@/lib/asset";
 import { Section } from "./Section";
 
 export function Vision() {
@@ -16,6 +18,16 @@ export function Vision() {
           </li>
         ))}
       </ol>
+
+      <figure className="mt-28">
+        <div className="relative aspect-[16/9] overflow-hidden bg-graphite md:aspect-[21/9]">
+          <Image src={asset(visuals.vision.src)} alt={visuals.vision.alt} fill sizes="100vw" className="object-cover" />
+        </div>
+        <figcaption className="label mt-4 flex justify-between text-muted">
+          <span>Il. 06</span>
+          <span>{visuals.caption} · widok od Wałów Jagiellońskich</span>
+        </figcaption>
+      </figure>
 
       <div className="mt-28 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">

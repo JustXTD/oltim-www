@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
-import { hero } from "@/content/site";
-import { Elevation } from "./Elevation";
+import { hero, visuals } from "@/content/site";
+import { asset } from "@/lib/asset";
 
 function TitleWithEmphasis({ title, emphasis }: { title: string; emphasis: string }) {
   const i = title.indexOf(emphasis);
@@ -23,9 +24,7 @@ export function Hero() {
           <h1 className="hero-in hero-in-2 display mt-8 text-[clamp(3rem,8.5vw,7.5rem)]">
             <TitleWithEmphasis title={hero.title} emphasis={hero.titleEmphasis} />
           </h1>
-          <p className="hero-in hero-in-3 mt-10 max-w-[34rem] text-lg leading-[1.7] text-porcelain/70 md:text-xl">
-            {hero.lead}
-          </p>
+          <p className="hero-in hero-in-3 mt-10 max-w-[34rem] text-lg leading-[1.7] text-porcelain/70 md:text-xl">{hero.lead}</p>
           <div className="hero-in hero-in-4 mt-12 flex flex-wrap gap-x-12 gap-y-5">
             <Link href={hero.primaryCta.href} className="link-line label text-porcelain">
               {hero.primaryCta.label}
@@ -40,12 +39,19 @@ export function Hero() {
 
         <div className="hero-in hero-in-3 lg:col-span-5 lg:col-start-8">
           <figure className="relative mx-auto max-w-[26rem] lg:mx-0 lg:ml-auto">
-            <div className="hair-t-dark hair-b-dark px-6 py-6" style={{ borderLeft: "1px solid var(--hair-dark)", borderRight: "1px solid var(--hair-dark)" }}>
-              <Elevation className="h-auto w-full" />
+            <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
+              <Image
+                src={asset(visuals.hero.src)}
+                alt={visuals.hero.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 26rem, 100vw"
+                className="object-cover"
+              />
             </div>
             <figcaption className="label mt-4 flex justify-between text-porcelain/45">
-              <span>Rys. 01</span>
-              <span>Elewacja frontowa · poglądowo</span>
+              <span>Il. 01</span>
+              <span>{visuals.caption}</span>
             </figcaption>
           </figure>
         </div>

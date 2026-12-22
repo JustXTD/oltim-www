@@ -1,26 +1,34 @@
 import Image from "next/image";
 import { gallery } from "@/content/site";
+import { asset } from "@/lib/asset";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+type Item = (typeof gallery)[number];
 
-/** Galeria renderuje się wyłącznie, gdy w site.ts są zdjęcia z podaną ścieżką. */
-export function Gallery() {
-  const photos = gallery.filter((g) => g.src);
-  if (photos.length === 0) return null;
+function Tile({ g, no, className = "" }: { g: Item; no: number; className?: string }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-      {photos.map((g) => (
-        <li key={g.src} className={`relative overflow-hidden bg-graphite ${g.wide ? "col-span-2 row-span-2 aspect-[4/3]" : "aspect-square"}`}>
-          <Image
-            src={g.src.startsWith("/") ? `${BASE}${g.src}` : g.src}
-            alt={g.alt}
-            fill
-            sizes={g.wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-            className="object-cover"
-          />
-          <p className="label absolute bottom-0 left-0 bg-ink/70 px-3 py-2 text-porcelain/80">{g.caption}</p>
-        </li>
-      ))}
-    </ul>
+    <figure className={`relative overflow-hidden bg-graphite ${className}`}>
+      <Image src={asset(g.src)} alt={g.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+      <figcaption className="label absolute bottom-0 left-0 flex gap-3 bg-ink/75 px-3 py-2 text-porcelain/80">
+        <span className="tabular">Il. 0{no}</span>
+        <span>{g.caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Galeria: jeden duży kadr (3:2) i kolumna dwóch mniejszych o tej samej łącznej wysokości. */
+export function Gallery() {
+  const items = gallery.filter((g) => g.src);
+  if (items.length === 0) return null;
+  const [lead, ...rest] = items;
+  return (
+    <div className="grid gap-4 md:grid-cols-3">
+      <Tile g={lead} no={3} className="aspect-[3/2] md:col-span-2" />
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 md:grid-rows-2">
+        {rest.map((g, i) => (
+          <Tile key={g.src} g={g} no={4 + i} className="aspect-[3/2] md:aspect-auto md:min-h-0" />
+        ))}
+      </div>
+    </div>
   );
 }

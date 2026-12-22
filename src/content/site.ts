@@ -60,8 +60,20 @@ export const nav = [
  * Galeria zdjęć kamienicy. Wrzuć pliki do public/photos/ i wpisz ścieżkę w `src`.
  * Puste `src` = elegancki placeholder z podpisem.
  */
+export const visuals = {
+  /** Kadr pionowy do hero */
+  hero: { src: "/photos/hero-wizualizacja.webp", alt: "Wizualizacja narożnika kamienicy przy Targu Drzewnym 12/14 nocą", width: 1256, height: 1570 },
+  /** Duży kadr w sekcji Kamienica */
+  feature: { src: "/photos/wizualizacja-noc-pierzeja.webp", alt: "Wizualizacja pierzei kamienicy przy Targu Drzewnym nocą", width: 2200, height: 1364 },
+  /** Pełnoekranowy kadr w sekcji Wizja */
+  vision: { src: "/photos/wizualizacja-noc-szeroka.webp", alt: "Wizualizacja kamienicy przy Targu Drzewnym nocą, widok od strony Wałów Jagiellońskich", width: 2200, height: 1570 },
+  caption: "Wizualizacja · Targ Drzewny 12/14",
+};
+
 export const gallery: { src: string; alt: string; caption: string; wide?: boolean }[] = [
-  // Przykład: { src: "/photos/elewacja.jpg", alt: "Elewacja kamienicy od strony Targu Drzewnego", caption: "Elewacja od Targu Drzewnego", wide: true },
+  { src: "/photos/wizualizacja-noc-naroznik.webp", alt: "Wizualizacja narożnika kamienicy od strony Targu Drzewnego nocą", caption: "Narożnik od Targu Drzewnego", wide: true },
+  { src: "/photos/wizualizacja-dzien.webp", alt: "Wizualizacja kamienicy przy Targu Drzewnym w dzień", caption: "Widok dzienny" },
+  { src: "/photos/wizualizacja-noc-szeroka.webp", alt: "Wizualizacja kamienicy przy Targu Drzewnym nocą", caption: "Pierzeja nocą" },
 ];
 
 export const partners = {
@@ -79,7 +91,7 @@ export const partners = {
     },
     {
       title: "Architekci i wykonawcy",
-      text: "Pracownie z doświadczeniem w pracy z obiektami zabytkowymi w ścisłych centrach miast oraz wykonawcy specjalizujący się w konserwacji.",
+      text: "Pracownie z doświadczeniem w realizacjach hotelowych w ścisłych centrach miast oraz wykonawcy pracujący w historycznym otoczeniu.",
     },
   ],
   cta: { label: "Porozmawiajmy", href: "/#kontakt" },
@@ -91,7 +103,7 @@ export const hero = {
   /** Słowo z tytułu wyróżnione kursywą */
   titleEmphasis: "Starówki",
   lead:
-    "OLTIM jest właścicielem zabytkowej kamienicy przy Targu Drzewnym 12/14, w ścisłym centrum Gdańska, na skrzyżowaniu prowadzącym wprost na Główne Miasto. Dziś budynek tętni życiem jako hostel. Jutro stanie się hotelem klasy premium.",
+    "OLTIM jest właścicielem kamienicy przy Targu Drzewnym 12/14, w ścisłym centrum Gdańska, na skrzyżowaniu prowadzącym wprost na Główne Miasto. Dziś budynek tętni życiem jako hostel. Jutro stanie się hotelem klasy premium.",
   primaryCta: { href: "#wizja", label: "Poznaj naszą wizję" },
   secondaryCta: { href: "#kamienica", label: "O kamienicy" },
   facts: [
@@ -114,7 +126,7 @@ export const about = {
     "OLTIM sp. z o.o. sp. k. to gdańska spółka celowa, której przedmiotem działalności jest posiadanie, wynajem i rozwój nieruchomości w centrum Gdańska.",
   paragraphs: [
     "Spółka została zarejestrowana w Krajowym Rejestrze Sądowym w kwietniu 2018 roku. Jej komplementariuszem jest „OLTIM” sp. z o.o., a komandytariuszem Olech Holding Partnership en Commandite.",
-    "Naszym głównym aktywem jest kamienica w ścisłym centrum Gdańska. Zarządzamy nią w sposób długofalowy: dbamy o substancję zabytkową, utrzymujemy stabilny przychód z najmu i konsekwentnie przygotowujemy obiekt do rozbudowy o hotel wysokiej klasy.",
+    "Naszym głównym aktywem jest kamienica w ścisłym centrum Gdańska. Zarządzamy nią w sposób długofalowy: dbamy o budynek, utrzymujemy stabilny przychód z najmu i konsekwentnie przygotowujemy obiekt do rozbudowy o hotel wysokiej klasy.",
   ],
   values: [
     {
@@ -123,7 +135,7 @@ export const about = {
     },
     {
       title: "Szacunek dla historii",
-      text: "Każda decyzja projektowa uwzględnia zabytkowy charakter budynku i otoczenia Głównego Miasta.",
+      text: "Każda decyzja projektowa uwzględnia historyczne otoczenie Głównego Miasta i skalę sąsiedniej zabudowy.",
     },
     {
       title: "Jakość ponad skalę",
@@ -135,7 +147,7 @@ export const about = {
 export const kamienica = {
   title: "Kamienica",
   lead:
-    "Historyczna kamienica stoi przy Targu Drzewnym, na skrzyżowaniu, którym codziennie tysiące mieszkańców i turystów wchodzą na gdańską Starówkę.",
+    "Kamienica stoi przy Targu Drzewnym, na skrzyżowaniu, którym codziennie tysiące mieszkańców i turystów wchodzą na gdańską Starówkę.",
   paragraphs: [
     "Lokalizacja należy do najbardziej rozpoznawalnych w Gdańsku. Targ Drzewny łączy Wały Jagiellońskie z Podwalem Staromiejskim i sąsiaduje z Targiem Węglowym, Złotą Bramą i ulicą Długą. Kilka minut spacerem dzieli budynek od Długiego Targu, Bazyliki Mariackiej i Motławy, a Dworzec Gdańsk Główny jest w zasięgu krótkiego spaceru.",
     "Obecnie kamienica jest wynajmowana pod działalność hostelową. Obiekt cieszy się wysokim obłożeniem przez cały rok, co potwierdza atrakcyjność miejsca i stanowi stabilną podstawę finansową dla kolejnego etapu rozwoju.",
@@ -143,7 +155,7 @@ export const kamienica = {
   highlights: [
     { label: "Położenie", value: "Targ Drzewny 12/14, wejście na Główne Miasto" },
     { label: "Stan obecny", value: "Najem pod hostel, całoroczne obłożenie" },
-    { label: "Charakter", value: "Zabytkowa kamienica miejska" },
+    { label: "Charakter", value: "Kamienica narożna, pięć kondygnacji" },
     { label: "Komunikacja", value: "Dworzec Gdańsk Główny w zasięgu spaceru" },
   ],
 };
@@ -151,7 +163,7 @@ export const kamienica = {
 export const vision = {
   title: "Wizja: hotel klasy premium",
   lead:
-    "Planujemy rozbudowę kamienicy o hotel w standardzie czterech lub pięciu gwiazdek, który połączy historyczną architekturę z najwyższym współczesnym komfortem.",
+    "Planujemy rozbudowę kamienicy o hotel w standardzie czterech lub pięciu gwiazdek, który połączy charakter tego miejsca z najwyższym współczesnym komfortem.",
   steps: [
     {
       phase: "Dziś",
@@ -161,12 +173,12 @@ export const vision = {
     {
       phase: "Etap I",
       title: "Projekt i pozwolenia",
-      text: "Koncepcja architektoniczna uwzględniająca wytyczne konserwatorskie, uzgodnienia i pozwolenie na budowę.",
+      text: "Koncepcja architektoniczna, uzgodnienia z urzędem miasta i konserwatorem, pozwolenie na budowę.",
     },
     {
       phase: "Etap II",
       title: "Rozbudowa",
-      text: "Prace budowlane i konserwatorskie: nowa kubatura hotelowa zintegrowana z historyczną kamienicą.",
+      text: "Prace budowlane: nowa kubatura hotelowa zintegrowana z istniejącą kamienicą.",
     },
     {
       phase: "Cel",
@@ -177,7 +189,7 @@ export const vision = {
   pillars: [
     "Pokoje i apartamenty o podwyższonym standardzie",
     "Restauracja i strefa wellness",
-    "Architektura dialogująca z zabytkową tkanką Starówki",
+    "Architektura dialogująca z tkanką Starówki",
     "Rozwiązania energooszczędne i cicha technologia",
   ],
 };
