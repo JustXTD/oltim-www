@@ -24,7 +24,7 @@ npm start          # serwer produkcyjny
 
 ## Do uzupełnienia przed publikacją
 
-- [ ] Adres kamienicy (`building.addressLine` i `location.mapEmbedQuery` w `site.ts`)
+- [x] Adres kamienicy: Targ Drzewny 12/14, 80-886 Gdańsk (mapa Google z pinezką + schemat w `MapSketch.tsx`)
 - [ ] E-mail i telefon kontaktowy (`company.email`, `company.phone`)
 - [ ] Zdjęcia kamienicy – placeholdery w `src/components/Kamienica.tsx`
 - [ ] Weryfikacja danych rejestrowych z odpisem KRS (dane wzięte z serwisów agregujących)

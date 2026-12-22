@@ -33,10 +33,14 @@ export const company = {
 };
 
 export const building = {
-  // Adres kamienicy – do uzupełnienia
-  name: "Kamienica w sercu Gdańska",
-  addressLine: "Śródmieście Gdańska, u wrót Głównego Miasta",
+  name: "Kamienica przy Targu Drzewnym",
+  street: "Targ Drzewny 12/14",
+  postalCode: "80-886",
+  city: "Gdańsk",
+  addressLine: "Targ Drzewny 12/14, 80-886 Gdańsk",
   currentUse: "hostel",
+  mapsQuery: "Targ Drzewny 12/14, 80-886 Gdańsk",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Targ+Drzewny+12%2F14%2C+80-886+Gda%C5%84sk",
 };
 
 export const nav = [
@@ -48,10 +52,10 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Gdańsk · Śródmieście",
+  eyebrow: "Gdańsk · Targ Drzewny 12/14",
   title: "Kamienica u wrót gdańskiej Starówki",
   lead:
-    "OLTIM jest właścicielem zabytkowej kamienicy położonej w ścisłym centrum Gdańska, na skrzyżowaniu prowadzącym wprost na Główne Miasto. Dziś budynek tętni życiem jako hostel. Jutro stanie się hotelem klasy premium.",
+    "OLTIM jest właścicielem zabytkowej kamienicy przy Targu Drzewnym 12/14, w ścisłym centrum Gdańska, na skrzyżowaniu prowadzącym wprost na Główne Miasto. Dziś budynek tętni życiem jako hostel. Jutro stanie się hotelem klasy premium.",
   primaryCta: { href: "#wizja", label: "Poznaj naszą wizję" },
   secondaryCta: { href: "#kamienica", label: "O kamienicy" },
   facts: [
@@ -88,13 +92,13 @@ export const about = {
 export const kamienica = {
   title: "Kamienica",
   lead:
-    "Historyczna kamienica stoi na skrzyżowaniu, którym codziennie tysiące mieszkańców i turystów wchodzą na gdańską Starówkę.",
+    "Historyczna kamienica stoi przy Targu Drzewnym, na skrzyżowaniu, którym codziennie tysiące mieszkańców i turystów wchodzą na gdańską Starówkę.",
   paragraphs: [
-    "Lokalizacja należy do najbardziej rozpoznawalnych w Gdańsku. Kilka minut spacerem dzieli budynek od Długiego Targu, Bazyliki Mariackiej, Motławy i Europejskiego Centrum Solidarności, a Dworzec Gdańsk Główny znajduje się w bezpośrednim sąsiedztwie.",
+    "Lokalizacja należy do najbardziej rozpoznawalnych w Gdańsku. Targ Drzewny łączy Wały Jagiellońskie z Podwalem Staromiejskim i sąsiaduje z Targiem Węglowym, Złotą Bramą i ulicą Długą. Kilka minut spacerem dzieli budynek od Długiego Targu, Bazyliki Mariackiej i Motławy, a Dworzec Gdańsk Główny jest w zasięgu krótkiego spaceru.",
     "Obecnie kamienica jest wynajmowana pod działalność hostelową. Obiekt cieszy się wysokim obłożeniem przez cały rok, co potwierdza atrakcyjność miejsca i stanowi stabilną podstawę finansową dla kolejnego etapu rozwoju.",
   ],
   highlights: [
-    { label: "Położenie", value: "Ścisłe centrum, wejście na Główne Miasto" },
+    { label: "Położenie", value: "Targ Drzewny 12/14, wejście na Główne Miasto" },
     { label: "Stan obecny", value: "Najem pod hostel, całoroczne obłożenie" },
     { label: "Charakter", value: "Zabytkowa kamienica miejska" },
     { label: "Komunikacja", value: "Dworzec Gdańsk Główny w zasięgu spaceru" },
@@ -137,16 +141,15 @@ export const vision = {
 
 export const location = {
   title: "Lokalizacja",
-  lead: "Gdańsk, Śródmieście. Na skrzyżowaniu prowadzącym na Główne Miasto.",
+  lead: "Targ Drzewny 12/14, 80-886 Gdańsk. Na skrzyżowaniu Wałów Jagiellońskich i Podwala Staromiejskiego, tuż przy Złotej Bramie i ulicy Długiej.",
   distances: [
-    { place: "Długi Targ i Fontanna Neptuna", time: "ok. 5 min pieszo" },
+    { place: "Złota Brama i ulica Długa", time: "ok. 2 min pieszo" },
+    { place: "Długi Targ i Fontanna Neptuna", time: "ok. 6 min pieszo" },
     { place: "Bazylika Mariacka", time: "ok. 6 min pieszo" },
-    { place: "Dworzec Gdańsk Główny", time: "ok. 5 min pieszo" },
-    { place: "Europejskie Centrum Solidarności", time: "ok. 10 min pieszo" },
+    { place: "Dworzec Gdańsk Główny", time: "ok. 7 min pieszo" },
+    { place: "Europejskie Centrum Solidarności", time: "ok. 12 min pieszo" },
     { place: "Port lotniczy Gdańsk im. Lecha Wałęsy", time: "ok. 25 min samochodem" },
   ],
-  // Współrzędne do uzupełnienia dokładnym adresem kamienicy (centrum Gdańska jako punkt wyjścia)
-  mapEmbedQuery: "Główne Miasto, Gdańsk",
 };
 
 export const contact = {
