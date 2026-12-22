@@ -34,4 +34,9 @@ npm start          # serwer produkcyjny
 
 ## Deploy
 
+**GitHub Pages (automatycznie):** każdy push na `main` uruchamia workflow `.github/workflows/deploy-pages.yml`, który buduje eksport statyczny i publikuje go pod https://xtdhost.github.io/oltim-www/. Wymaga jednorazowego włączenia w Settings → Pages → Source: **GitHub Actions**.
+
+**Vercel:** zaimportuj repozytorium na vercel.com, zero konfiguracji, pełne funkcje Next.js.
+
+
 Projekt jest gotowy pod Vercel (zero konfiguracji) lub dowolny hosting Node. Dla hostingu statycznego dodaj `output: "export"` w `next.config.ts`; wtedy komponent `Image` wymaga `images.unoptimized: true`.
